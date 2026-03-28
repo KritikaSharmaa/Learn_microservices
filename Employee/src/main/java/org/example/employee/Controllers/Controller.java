@@ -27,7 +27,7 @@ public class Controller {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Employee> getById(@PathVariable Long id) {
+    public ResponseEntity<Employee> getEmpById(@PathVariable Long id) {
         return employeeService.getEmpById(id);
     }
 

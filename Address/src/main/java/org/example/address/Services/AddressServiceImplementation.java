@@ -28,6 +28,7 @@ public class AddressServiceImplementation implements AddressService {
 
     @Override
     public ResponseEntity<Address> getAddressEmployeeId(Long employeeId) {
+        System.out.println("Address fetched from this server");
         Address address = addressRepository.findByEmployeeId(employeeId);
         return ResponseEntity.ok(address);
     }

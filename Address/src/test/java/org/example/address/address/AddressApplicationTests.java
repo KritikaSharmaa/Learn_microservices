@@ -1,4 +1,4 @@
-package org.example.address;
+package org.example.address.address;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

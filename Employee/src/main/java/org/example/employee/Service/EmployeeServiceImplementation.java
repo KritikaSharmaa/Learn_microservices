@@ -1,11 +1,15 @@
 package org.example.employee.Service;
 
+import org.example.employee.Client.AddressClient;
 import org.example.employee.Entity.Address;
 import org.example.employee.Entity.Employee;
 import org.example.employee.Repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
@@ -19,7 +23,7 @@ public class EmployeeServiceImplementation implements EmployeeService {
     EmployeeRepository employeeRepository;
 
     @Autowired
-    RestTemplate restTemplate;
+    AddressClient addressClient;
 
     @Override
     public ResponseEntity<Employee> saveEmp(Employee employee) {
@@ -36,11 +40,10 @@ public class EmployeeServiceImplementation implements EmployeeService {
 
     @Override
     public ResponseEntity<Employee> getEmpById(Long id) {
-        Employee employee = employeeRepository.findById(id).orElseThrow(() -> new RuntimeException("Not found"));
-        Address address =  restTemplate.getForObject("http://localhost:8081/address/"+id, Address.class);
-        employee.setAddress(address);
-        System.out.println(address);
-        employeeRepository.save(employee);
+        Employee employee = employeeRepository.findById(id).orElseThrow(() -> new RuntimeException("Employee Not Found"));
+        Address addresses = addressClient.getAddressEmployeeId(id).getBody();
+        employee.setAddress(addresses);
         return ResponseEntity.status(200).body(employee);
     }
+
 }
